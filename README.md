@@ -1,20 +1,88 @@
 # OPTCG-Metabot
 
-This bot runs for the Cross Guild server, providing matchup data when asked.
+This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta and card price data when asked.
 
-## Data Layer
+## Bot Commands
 
-The data scraper(s) are located in the `/data` directory, and pull leaders from limitlesstcg.com and matchups from tcgmatchmaking.com.
+| Command | What it shows |
+| --- | --- |
+| `!matchup <leader>` | The leader's top 10 matchups by games played, with win rates going first and second |
+| `!matchup <leader>, <opponent>` | A specific matchup, including mirrors |
+| `!meta` | A chart of the top 20 leaders, plus the meta health gauge |
+| `!meta <leader>` | A chart of the leader's top 20 matchups |
+| `!market <set> <card>` | The card's image, latest price and price history |
 
-## Discord bot
+`!matchups` works the same as `!matchup`.
 
-The Discord bot is located in `src/bot`.
+### Choosing a leader
+Leaders can be described in any of these ways, and combined to narrow the search:
+
+| Type | Examples |
+| --- | --- |
+| Name | `Buggy`, `Luffy` |
+| Color | `Blue`, `U`, `UP`, `blue/purple` |
+| Set | `OP09`, `OP-09`, `09`, `EB01`, `ST10` |
+| Card ID | `OP08-001` |
+| Combined | `UP Luffy`, `OP09 Buggy` |
+
+Color letters are `R`, `G`, `U` (blue), `P`, `B` (black) and `Y`.
+
+If a search is too broad, the bot says so instead of answering. The limits are 10 results for `!matchup <leader>, <opponent>` and 10 leaders for `!meta`.
+
+### Choosing a dataset
+`!matchup` and `!meta` use the `all` dataset unless you add another in parentheses, like `!matchup Buggy (OP15)` or `!meta (1b)`:
+
+| Dataset | Data |
+| --- | --- |
+| `all` | Current stats |
+| `1b`, `2b` | 1 billion and 2 billion bounty stats |
+| `eastern` | Eastern stats |
+| `special` | Special queue stats |
+| `OP08`, `EB02`, ... | A past meta, for OP sets from `OP08` on and EB sets |
+
+Capitalization doesn't matter, and sets can be shortened as above, like `(15)`. The bot says so if there's no data for a dataset, since not every set is published.
+
+### Reading the meta chart
+- **Left to right** is how much a leader is played, in standard deviations from the average of the leaders shown.
+- **Bottom to top** is win rate, in points above or below 50%.
+- **The meta health gauge** is the chance that your next 5 opponents all play different leaders. It uses every leader in the dataset, not just the 20 shown.
+
+| Meta health | Label |
+| --- | --- |
+| Up to 30% | Unhealthy |
+| 30% to 50% | Concentrated |
+| 50% to 70% | Healthy |
+| Over 70% | Very Diverse |
+
+### Looking up card prices
+Start with the set, then the card name: `!market OP09 Roger`, `!market 09 Roger` or `!market PRB02 Koby`. Use `P` for promos, like `!market P Roger`.
+
+The bot posts one image for each treatment of the card (base, alt, SP, etc).
+
+### Tournament mode
+Set `TOURNAMENT_MODE = True` in `src/bot/discord_bot.py` to turn off `!matchup` during an event. `!meta` and `!market` keep working.
 
 ## Dev Setup
 This application leverages `uv` for managing environments, dependencies, and run scripts. Install `uv` with the [method of your choosing](https://docs.astral.sh/uv/getting-started/installation/).
 
-1. Create a [Discord App](https://docs.discord.com/developers/quick-start/getting-started) and copy the application token into a new `.env` file based on `.env.example`.
-2. Install dependencies with `uv` by running `uv sync`.
+1. Install dependencies by running `uv sync`.
+2. Scrape the data, in this order. Files are saved to the `data` directory.
+    1. `uv run src/scrapers/leaders.py`
+    2. `uv run src/scrapers/stats.py`
+3. Try a command without Discord: `uv run src/bot/harness.py "!matchup Buggy"`.
+
+To connect to Discord, create a [Discord App](https://docs.discord.com/developers/quick-start/getting-started) with the message content intent enabled, and copy its token into a new `.env` file based on `.env.example`. Then run `uv run src/bot/discord_bot.py`.
+
+*__Note__: use a separate app for development. If you run the live bot's token locally, both copies will answer your users.*
+
+### Trying commands without Discord
+`src/bot/harness.py` runs a message through the bot's real command handling and prints what it would send, so it doesn't need a token or a server:
+
+```bash
+uv run src/bot/harness.py "!market P Roger"
+```
+
+Images are saved to `tmp`, or to `--output-dir` if you pass one. It doesn't cover logging in, permissions, or Discord's own limits on messages and uploads.
 
 ### Tests and linting
 These run on every pull request through GitHub Actions. To run them locally:
@@ -23,40 +91,26 @@ These run on every pull request through GitHub Actions. To run them locally:
 2. `uv run ruff check .`
 3. `uv run ruff format .`
 
-Tests never touch the network. Known bugs are marked `xfail`; remove the marker when you fix one.
+Tests never touch the network, and run bot commands through the same harness. Known bugs are marked `xfail`; remove the marker when you fix one.
 
-### Trying commands without Discord
-`src/bot/harness.py` runs a message through the bot's real command handling and prints what it would send, so it doesn't need a token or a server:
+### Working with Claude
+`AGENTS.md` describes the code style, layout and gotchas for AI agents. `CLAUDE.md` imports it, so only edit `AGENTS.md`.
 
-```bash
-uv run src/bot/harness.py "!market P roger"
-```
+## Data Scrapers
+The scrapers in `src/scrapers` pull leaders from limitlesstcg.com and matchups from tcgmatchmaking.com.
 
-Images are saved to `tmp`, or to `--output-dir` if you pass one. `!matchup` and `!meta` read the `data` directory, so run the scrapers below first. Tests use the same harness through `run_command`.
+1. `leaders.py` creates `leaders.json`, which has metadata for all leaders, and downloads leader card images for the `!meta` charts.
+2. `stats.py` creates two files for each dataset. It needs `leaders.json` to run.
+    1. `meta_X.csv` has each leader's games played and win rate.
+    2. `out_X.csv` has each leader's matchups.
+3. `scraper.py` runs both at startup and every night at midnight, using the [schedule package](https://schedule.readthedocs.io/en/stable/). In Docker, it also clears old images from `tmp`.
 
-It doesn't cover logging in, permissions, or Discord's own limits on messages and uploads.
-
-
-## Features
-
-### Data Scrapers
-The `src/scrapers` directory contains the following scripts which populate data in the `/data` directory.
-1. `leaders.py`: run this file (`uv run src/scrapers/leaders.py`) to create a `leaders.json` file that includes metadata for all leaders as well as download all leader card images for use in the `meta` feature.
-2. `stats.py`: run this file (`uv run src/scrapers/stats.py`) to create a number of files:
-    1. `meta_X.csv` files for the individual meta reports: `1b`, `2b`, `all`, and `eastern`.
-    2. `out_X.csv` files for the indivdual matchup reports: `1b`, `2b`, `all`, `eastern`, and archived metas from `OP08` to present
-
-    *__Note__: this file requires a valid `leaders.json` file to run.*
-3. `scraper.py`: run this file (`uv run src/scrapers/scraper.py`) to run a scheduled task that, at startup and every night at midnight (using the [schedule package](https://schedule.readthedocs.io/en/stable/)), cleans the contents of the `/tmp` directory, runs `leaders.py` and `stats.py`.
-
-### Discord Bot
-You can make the discord bot available by running `uv run src/bot/discord_bot.py`. This turns the bot on with the following features:
-1. `!matchup`: Users can say `!matchup <leader>` to see the top 10 matchups (by representation) for a given leader. They can also see a specfic matchup by saying `!matchup <leader>, <opponent>`. Syntax for leaders allows for users to choose either a set (formatted as `OP-01`, `OP01`, or `01`), or a color (formatted as `Black` or `B`, accepting dual colors, and using `U` for blue).
-2. `!meta`: The `!meta` feature generates a chart for the top 20 leaders showing their representation in the data (as standard deviations from the mean games played) and their total winrate. `!meta <leader>` will show the top 20 matchups for a given leader, using the same syntax as the `!matchup` feature.
-3. `!market`: Users can ask `!market <card>` (set number required) to see the trends in marketplace transactions for a given card. Note that this will provide it for all treatments of a given card (as in base, alt, SP, etc).
+When a new set comes out, extend the set ranges in `scrape` in `stats.py`.
 
 ## Deployment
-The `run.sh` bash script runs both the scraper and discord bot as background tasks with logging. To build and deploy the docker image:
+The `run.sh` bash script runs both the scraper and discord bot as background tasks, with logs in the `logs` directory. To build and deploy the docker image:
 
 1. `docker build . -t buggy-bot`
 2. `docker run -d --restart always buggy-bot`
+
+*__Note__: the build copies your `.env` file into the image, so don't push the image to a public registry.*
