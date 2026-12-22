@@ -30,6 +30,10 @@ include = ["bot*", "scrapers*"]
 testpaths = ["tests"]
 # a known-bug test that starts passing should fail the run until its marker is removed
 xfail_strict = true
+filterwarnings = [
+    # raised inside discord.py, remove once it supports python 3.16
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:discord",
+]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]

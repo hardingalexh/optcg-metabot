@@ -61,7 +61,7 @@ def generate_card_visualization(
     prices = [item[1] / 100.0 for item in card_prices]
     latest_price = prices[-1] if prices else 0.0
 
-    fig = plt.figure(figsize=(12, 4), constrained_layout=True)
+    fig = plt.figure(figsize=(12, 4))
     ax_image = fig.add_axes([0.02, 0.05, 0.28, 0.9])
     ax_chart = fig.add_axes([0.38, 0.1, 0.58, 0.8])
 
