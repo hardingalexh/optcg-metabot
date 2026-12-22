@@ -25,6 +25,17 @@ These run on every pull request through GitHub Actions. To run them locally:
 
 Tests never touch the network. Known bugs are marked `xfail`; remove the marker when you fix one.
 
+### Trying commands without Discord
+`src/bot/harness.py` runs a message through the bot's real command handling and prints what it would send, so it doesn't need a token or a server:
+
+```bash
+uv run src/bot/harness.py "!market P roger"
+```
+
+Images are saved to `tmp`, or to `--output-dir` if you pass one. `!matchup` and `!meta` read the `data` directory, so run the scrapers below first. Tests use the same harness through `run_command`.
+
+It doesn't cover logging in, permissions, or Discord's own limits on messages and uploads.
+
 
 ## Features
 

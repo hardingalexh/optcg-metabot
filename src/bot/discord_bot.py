@@ -17,6 +17,10 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 TOURNAMENT_MODE = False
 
+NO_CARDS = "No cards found. _Did you include a set number?_"
+NO_LEADERS = "No leaders found, or too many leaders found."
+NO_DATASET = "No data found for that dataset."
+
 
 def get_prefix(content: str) -> tuple[str, str]:
     """For a given input string, remove the dataset prefix in parentheses and return the sanitized string and prefix separately
@@ -37,6 +41,18 @@ def get_prefix(content: str) -> tuple[str, str]:
     return content, prefix
 
 
+def has_dataset(prefix: str) -> bool:
+    """Checks whether the scraper has data for a dataset, since not every set is published
+
+    Args:
+        prefix (str): the dataset prefix
+
+    Returns:
+        bool: whether the dataset can be used
+    """
+    return os.path.exists(f"data/out_{prefix}.csv")
+
+
 async def command_func(ctx):
     """parses the matchup command
 
@@ -49,6 +65,9 @@ async def command_func(ctx):
     if not TOURNAMENT_MODE:
         content = ctx.message.content.replace(f"!{ctx.invoked_with}", "").strip()
         content, prefix = get_prefix(content)
+        if not has_dataset(prefix):
+            await ctx.send(NO_DATASET)
+            return
         leaders = content.split(",")
         parsed_leaders = parser.parse_leader(leaders[0].strip())
         if len(leaders) > 1:
@@ -92,24 +111,31 @@ async def market(ctx):
     content = ctx.message.content.replace(f"!{ctx.invoked_with}", "").strip()
     try:
         images = marketplace.get_images(content)
+        if not images:
+            await ctx.send(NO_CARDS)
         for file, embed in images:
             await ctx.send(file=file, embed=embed)
     except Exception as e:
         print(e)
-        await ctx.send("No cards found. _Did you include a set number?_")
+        await ctx.send(NO_CARDS)
 
 
 @bot.command()
 async def meta(ctx):
     content = ctx.message.content.replace(f"!{ctx.invoked_with}", "").strip()
     content, prefix = get_prefix(content)
+    if not has_dataset(prefix):
+        await ctx.send(NO_DATASET)
+        return
     try:
         images = meta_report.get_images(content, prefix)
+        if not images:
+            await ctx.send(NO_LEADERS)
         for file, embed in images:
             await ctx.send(file=file, embed=embed)
     except Exception as e:
         print(e)
-        await ctx.send("No leaders found, or too many leaders found.")
+        await ctx.send(NO_LEADERS)
 
 
 def main():
