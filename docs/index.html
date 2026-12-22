@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buggy D. Clown, a One Piece TCG bot for Discord</title>
+<meta name="description" content="A Discord bot for One Piece TCG matchups, meta reports and card prices. How to add it and what you can ask.">
+<meta property="og:title" content="Buggy D. Clown, a One Piece TCG bot for Discord">
+<meta property="og:description" content="One Piece TCG matchups, meta reports and card prices, right in Discord.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardingalexh.github.io/optcg-metabot/">
+<meta property="og:image" content="https://hardingalexh.github.io/optcg-metabot/meta.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23d3262f'/><circle cx='11' cy='11' r='4' fill='%23fff' opacity='.7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="buggy.webp" width="40" height="40" alt="">Buggy D. Clown</a>
+  <nav aria-label="Sections">
+    <a href="#add">Add the bot</a>
+    <a href="#commands">Commands</a>
+    <a href="#leaders">Leaders</a>
+    <a href="#datasets">Datasets</a>
+    <a href="#help">Help</a>
+    <a class="github" href="https://github.com/hardingalexh/optcg-metabot" aria-label="GitHub repository" title="GitHub repository">
+      <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>One Piece TCG Stats</h1>
+      <p class="lead">Ask for a leader’s matchups, a snapshot of the meta, or trends in the marketplace. Add Buggy D. Clown to your server or message the bot directly.</p>
+      <p class="actions">
+        <a class="button" href="https://discord.com/oauth2/authorize?client_id=1465739119215903006">Add to Discord</a>
+        <a class="quiet" href="#commands">See the commands</a>
+      </p>
+    </div>
+    <figure class="chat">
+      <p class="said"><b>You</b> !matchup OP09 Buggy, OP15 Enel</p>
+      <div class="reply">
+        <b>Buggy D. Clown</b> <span class="app">APP</span>
+        <dl class="embed">
+          <div><dt>Leader</dt><dd>OP09 Buggy</dd></div>
+          <div><dt>Opponent</dt><dd>OP15 Enel</dd></div>
+          <div><dt>Games Played</dt><dd>474</dd></div>
+          <div><dt>Going First Win %</dt><dd>73.2% (194 Games)</dd></div>
+          <div><dt>Going Second Win %</dt><dd>42.86% (280 Games)</dd></div>
+        </dl>
+      </div>
+    </figure>
+  </section>
+
+  <section id="add">
+    <h2>Add the bot</h2>
+    <p>Both options start from the <a href="https://discord.com/oauth2/authorize?client_id=1465739119215903006">same Discord link</a>. Discord asks where you want the bot.</p>
+    <div class="pair">
+      <div>
+        <h3>To a server</h3>
+        <ol>
+          <li>Choose <b>Add to Server</b>.</li>
+          <li>Pick the server. You need the <b>Manage Server</b> permission there.</li>
+          <li>Approve the permissions, then try <code>!meta</code> in any channel the bot can see.</li>
+        </ol>
+        <p class="note">In each channel, the bot needs to view the channel, send messages, embed links and attach files.</p>
+      </div>
+      <div>
+        <h3>In your DMs</h3>
+        <ol>
+          <li>Choose <b>Add to My Apps</b>.</li>
+          <li>Open the profile for <b>Buggy D. Clown</b> and select <b>Message</b>.</li>
+          <li>Send a command, just like you would in a server.</li>
+        </ol>
+        <p class="note">Already share a server with the bot? You can message it from its profile there without adding it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <h2>Commands</h2>
+    <p>Type these as normal messages. They start with <code>!</code> and won’t appear in Discord’s slash command menu.</p>
+
+    <article>
+      <h3>Matchups</h3>
+      <p>See a leader’s 10 most played matchups, with win rates going first and second. Add a comma and an opponent to look up one matchup, including mirrors.</p>
+      <ul class="examples">
+        <li><code>!matchup Buggy</code></li>
+        <li><code>!matchup OP09 Buggy, OP15 Enel</code></li>
+        <li><code>!matchup OP05 Enel, OP05 Enel</code></li>
+      </ul>
+      <figure class="shot">
+        <div class="chat">
+          <p class="said"><b>You</b> !matchup Buggy</p>
+          <b>Buggy D. Clown</b> <span class="app">APP</span>
+          <dl class="embed">
+            <div><dt>Leader</dt><dd>OP09 Buggy</dd></div>
+            <div><dt>Opponent</dt><dd>ST38 Mr.0(Crocodile)</dd></div>
+            <div><dt>Games Played</dt><dd>1516</dd></div>
+            <div><dt>Going First Win %</dt><dd>70.66% (702 Games)</dd></div>
+            <div><dt>Going Second Win %</dt><dd>55.9% (814 Games)</dd></div>
+          </dl>
+          <dl class="embed">
+            <div><dt>Leader</dt><dd>OP09 Buggy</dd></div>
+            <div><dt>Opponent</dt><dd>OP17 Rocks.D.Xebec</dd></div>
+            <div><dt>Games Played</dt><dd>1366</dd></div>
+            <div><dt>Going First Win %</dt><dd>62.59% (687 Games)</dd></div>
+            <div><dt>Going Second Win %</dt><dd>44.48% (679 Games)</dd></div>
+          </dl>
+          <dl class="embed">
+            <div><dt>Leader</dt><dd>OP09 Buggy</dd></div>
+            <div><dt>Opponent</dt><dd>OP09 Buggy</dd></div>
+            <div><dt>Games Played</dt><dd>1286</dd></div>
+            <div><dt>Going First Win %</dt><dd>64.07% (643 Games)</dd></div>
+            <div><dt>Going Second Win %</dt><dd>35.93% (643 Games)</dd></div>
+          </dl>
+          <p class="cut">7 more matchups</p>
+          <p class="after">Also matched: OP16 Buggy (<code>OP16-041</code>). Search by card ID to see one leader's matchups.</p>
+        </div>
+        <figcaption>Reply to <code>!matchup Buggy</code> on December 22, 2026, shortened to 3 of its 10 matchups. <a href="#ambiguous">Why OP16 Buggy is listed separately</a></figcaption>
+      </figure>
+    </article>
+
+    <article>
+      <h3>Meta report</h3>
+      <p>Chart the 20 most played leaders, or add a leader to chart their 20 most played matchups.</p>
+      <ul class="examples">
+        <li><code>!meta</code></li>
+        <li><code>!meta OP09 Buggy</code></li>
+      </ul>
+      <figure class="shot">
+        <a href="meta.webp"><img src="meta.webp" width="1600" height="564" loading="lazy" alt="Meta report. A gauge on the left reads 56 percent, Healthy. A chart on the right places leaders by how much they are played and by win rate."></a>
+        <figcaption>Reply to <code>!meta</code> on December 22, 2026</figcaption>
+      </figure>
+      <ul class="reading">
+        <li><b>Further right</b> means played more than the other leaders shown.</li>
+        <li><b>Higher up</b> means a better win rate. Zero is 50%.</li>
+        <li><b>Meta health</b> is the chance that your next 5 opponents all play different leaders. Over 50% is healthy.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>Card prices</h3>
+      <p>Get a card’s latest price and price history. Put the set first, then the name. Use <code>P</code> for promos. You’ll get one image for each version of the card, such as base, alternate art and SP.</p>
+      <ul class="examples">
+        <li><code>!market OP09 Roger</code></li>
+        <li><code>!market PRB02 Koby</code></li>
+        <li><code>!market P Roger</code></li>
+      </ul>
+      <figure class="shot">
+        <a href="market.webp"><img src="market.webp" width="1600" height="655" loading="lazy" alt="Promo Gol.D.Roger card priced at $11.22, beside a line chart of its price during 2026."></a>
+        <figcaption>One of two replies to <code>!market P Roger</code> on December 22, 2026</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="leaders">
+    <h2>Choosing a leader</h2>
+    <p>Use whichever of these is quickest in <code>!matchup</code> and <code>!meta</code>. Combine them with spaces to narrow it down, like <code>UP Luffy</code>.</p>
+    <table>
+      <thead><tr><th scope="col">By</th><th scope="col">For example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Name</th><td><code>Buggy</code></td></tr>
+        <tr><th scope="row">Set</th><td><code>OP09</code> <code>09</code> <code>EB01</code> <code>ST10</code></td></tr>
+        <tr><th scope="row">Card ID</th><td><code>OP08-001</code></td></tr>
+        <tr><th scope="row">Color</th><td><code>Blue</code> <code>U</code> <code>UP</code> <code>blue/purple</code></td></tr>
+      </tbody>
+    </table>
+    <h3>Color letters</h3>
+    <ul class="colors">
+      <li class="r"><b>R</b> Red</li>
+      <li class="g"><b>G</b> Green</li>
+      <li class="u"><b>U</b> Blue</li>
+      <li class="p"><b>P</b> Purple</li>
+      <li class="b"><b>B</b> Black</li>
+      <li class="y"><b>Y</b> Yellow</li>
+    </ul>
+    <h3 class="next" id="ambiguous">When several leaders match</h3>
+    <p>A name often fits more than one leader. <code>Buggy</code> matches both OP09 Buggy and OP16 Buggy, and the bot includes both rather than picking one. What you see depends on the command:</p>
+    <table>
+      <thead><tr><th scope="col">Command</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>!matchup Buggy</code></th><td>Matchups for every Buggy are ranked together, and you get the 10 most played overall. A popular leader can fill all 10, as OP09 Buggy does in the example above. The bot then names the leaders that were left out.</td></tr>
+        <tr><th scope="row"><code>!matchup Buggy, Enel</code></th><td>You get every Buggy against every Enel. If that’s more than 10 matchups, the bot asks you to narrow it down.</td></tr>
+        <tr><th scope="row"><code>!meta Buggy</code></th><td>You get a separate chart for each Buggy, for up to 10 leaders.</td></tr>
+      </tbody>
+    </table>
+    <p>To get one leader, add something only that leader has. A set usually works: <code>OP16 Buggy</code>. A color only helps when the colors differ. <code>UP Luffy</code> finds a single Luffy, but <code>Blue Buggy</code> still matches both, because both are blue. A card ID, like <code>OP16-041</code>, always finds exactly one.</p>
+  </section>
+
+  <section id="datasets">
+    <h2>Choosing a dataset</h2>
+    <p><code>!matchup</code> and <code>!meta</code> use current stats. To use another dataset, add it in parentheses. Stats refresh every night.</p>
+    <ul class="examples">
+      <li><code>!matchup Buggy (OP15)</code></li>
+      <li><code>!meta (1b)</code></li>
+    </ul>
+    <table>
+      <thead><tr><th scope="col">Add</th><th scope="col">To see</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>(OP15)</code></th><td>A past meta, for OP sets from OP08 on. Some EB sets work too.</td></tr>
+        <tr><th scope="row"><code>(1b)</code> <code>(2b)</code></th><td>1 billion and 2 billion bounty games</td></tr>
+        <tr><th scope="row"><code>(eastern)</code></th><td>Eastern games</td></tr>
+        <tr><th scope="row"><code>(special)</code></th><td>Special queue games</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="help">
+    <h2>If something goes wrong</h2>
+    <dl class="faq">
+      <div><dt>The bot doesn’t reply</dt><dd>Check the spelling of the command and that it starts with <code>!</code>. In a server, check that the bot can see the channel and send messages, embeds and files there.</dd></div>
+      <div><dt>“No cards found”</dt><dd><code>!market</code> needs a set before the name, like <code>!market OP09 Roger</code>.</dd></div>
+      <div><dt>“Please refine your search”</dt><dd>Your search matched more than 10 matchups. Add a set or color to each leader.</dd></div>
+      <div><dt>“No leaders found, or too many leaders found”</dt><dd>Check the spelling, or add a set or color. <code>!meta</code> can chart up to 10 leaders at once.</dd></div>
+      <div><dt>“No data found for that dataset”</dt><dd>Stats for that set haven’t been published, or the name in parentheses is wrong.</dd></div>
+    </dl>
+    <p>Found a bug? <a href="https://github.com/hardingalexh/optcg-metabot/issues">Report it on GitHub</a>.</p>
+  </section>
+
+  <section id="legal">
+    <h2>Terms and privacy</h2>
+    <p>Last updated December 22, 2026. “The bot” means Buggy D. Clown.</p>
+    <div class="pair">
+      <div id="terms">
+        <h3>Terms of service</h3>
+        <ul>
+          <li>By using the bot, you agree to these terms and to <a href="https://discord.com/terms">Discord’s terms</a>.</li>
+          <li>The bot is free and provided as is, with no guarantee that it will be available or that its stats and prices are correct.</li>
+          <li>Don’t rely on it for buying, selling or trading decisions. You use it at your own risk.</li>
+          <li>Don’t spam it, try to disrupt it, or use it to break the law or Discord’s rules.</li>
+          <li>Access can be removed, and the bot can change or shut down, at any time.</li>
+        </ul>
+      </div>
+      <div id="privacy">
+        <h3>Privacy policy</h3>
+        <ul>
+          <li><b>What is read:</b> Discord sends the bot the messages in channels it can see and in your DMs with it. It only acts on its own commands. Recent messages are held in memory for a while and are not saved.</li>
+          <li><b>What is saved:</b> when you use <code>!matchup</code>, a log records your Discord username, the command and the time. It’s used to fix problems and see how the bot is used.</li>
+          <li><b>What is shared:</b> <code>!market</code> sends the card name you typed to Limitless TCG to look it up, without your name. Your data is never sold.</li>
+          <li><b>How long it’s kept:</b> logs are deleted when the bot is updated, or sooner if you ask.</li>
+          <li><b>This website:</b> it’s hosted by GitHub and loads fonts from Google, so both receive your IP address.</li>
+        </ul>
+      </div>
+    </div>
+    <p>For questions, or to have your data deleted, <a href="https://github.com/hardingalexh/optcg-metabot/issues">open an issue on GitHub</a>. Issues are public, so don’t include anything private.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="#terms">Terms of service</a> and <a href="#privacy">privacy policy</a></p>
+  <p>An unofficial fan project, not affiliated with or endorsed by Bandai. Card art belongs to its owners.</p>
+</footer>
+
+<script>
+for (const item of document.querySelectorAll(".examples li")) {
+  const command = item.querySelector("code").textContent;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Copy";
+  button.setAttribute("aria-label", `Copy ${command}`);
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Couldn’t copy";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 1500);
+  });
+  item.append(button);
+}
+</script>
+</body>
+</html>

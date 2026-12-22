@@ -29,6 +29,7 @@ Don't start `discord_bot.py` to test something. It connects with the token in `.
 - `src/bot/discord_bot.py` defines the commands and sends every reply. The work happens in `matchups.py`, `meta_report.py` and `marketplace.py`.
 - `src/bot/parser.py` turns user text like `UP Luffy` into leaders.
 - `src/utils.py` holds code shared by the bot and scrapers.
+- `docs/` is the public guide, a plain HTML page with no build step. Merging to `main` publishes it to GitHub Pages through `.github/workflows/pages.yml`.
 
 The scraper and bot are separate processes that only share files in `data/`.
 
@@ -64,4 +65,4 @@ Keep changes to what was asked. If you notice another bug or something worth cle
 ## Git
 - Branch from `main` and open a PR. Don't commit to `main` directly.
 - Write commit subjects in lowercase, starting with an "-ing" verb: `adding EB sets to scraper`. Use `-` bullets in the body when there are several changes.
-- Update `README.md` in the same PR when a command, dataset or setup step changes.
+- Update `README.md` in the same PR when a command, dataset or setup step changes. If Discord users would notice, update the guide in `docs/index.html` too. Its privacy policy has to match what the bot logs, stores and sends elsewhere.

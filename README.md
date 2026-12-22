@@ -1,6 +1,6 @@
 # OPTCG-Metabot
 
-This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta and card price data when asked.
+This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta and card price data when asked. There is a [guide for Discord users](https://hardingalexh.github.io/optcg-metabot/), which is published from the `docs` directory when changes merge to `main`.
 
 ## Bot Commands
 
@@ -27,7 +27,16 @@ Leaders can be described in any of these ways, and combined to narrow the search
 
 Color letters are `R`, `G`, `U` (blue), `P`, `B` (black) and `Y`.
 
-If a search is too broad, the bot says so instead of answering. The limits are 10 results for `!matchup <leader>, <opponent>` and 10 leaders for `!meta`.
+#### When several leaders match
+The bot uses every leader that matches instead of picking one. For example, `Buggy` matches both OP09 and OP16 Buggy:
+
+| Command | What happens |
+| --- | --- |
+| `!matchup Buggy` | Matchups for every Buggy are ranked together by games played, and the top 10 are shown. A popular leader can fill all 10. |
+| `!matchup Buggy, Enel` | Shows every Buggy against every Enel, or asks for a narrower search if there are more than 10 matchups |
+| `!meta Buggy` | Makes a chart for each Buggy, or says there are too many if more than 10 leaders match |
+
+To get one leader, add a set (`OP16 Buggy`) or use a card ID (`OP16-041`). A color only helps if the leaders' colors differ: `Blue Buggy` still matches both.
 
 ### Choosing a dataset
 `!matchup` and `!meta` use the `all` dataset unless you add another in parentheses, like `!matchup Buggy (OP15)` or `!meta (1b)`:
