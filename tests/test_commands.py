@@ -84,6 +84,16 @@ def test_matchup_with_opponent_and_dataset(write_csv):
     assert field_values(reply, "Games Played") == ["99"]
 
 
+def test_matchup_names_omitted_leaders(write_csv):
+    popular = [make_matchup("OP11-040", f"opp{i}", 100) for i in range(10)]
+    write_csv("out_all.csv", [*popular, make_matchup("OP13-001", "OP01-001", 1)])
+    replies = run("!matchup Luffy")
+    assert len(replies) == 11
+    assert "OP13 Monkey.D.Luffy (`OP13-001`)" in replies[-1].content
+    ## a specific search has nothing to leave out
+    assert all(reply.embeds for reply in run("!matchup OP11 Luffy"))
+
+
 def test_matchup_not_found(write_csv):
     write_csv("out_all.csv", [make_matchup("OP01-001", "OP09-042")])
     (reply,) = run("!matchup nonsense")

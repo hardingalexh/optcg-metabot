@@ -51,6 +51,28 @@ def test_fetch_matchups_includes_mirrors(write_csv):
     assert [(m["leader_id"], m["opponent_id"]) for m in result] == [("A", "A")]
 
 
+def test_find_omitted_leaders(write_csv):
+    write_csv(
+        "out_all.csv",
+        [make_row("A", "X", 9), make_row("B", "X", 1), make_row("C", "X", 5)]
+        + [make_row("D", "X", 0)],
+    )
+    leaders = [{"card_id": card_id} for card_id in "ABCDE"]
+    result = matchups.find_omitted_leaders(leaders, [make_row("A", "X")])
+    ## D has no games and E has no data, so searching for them wouldn't help
+    assert [leader["card_id"] for leader in result] == ["C", "B"]
+
+
+def test_format_omitted_leaders():
+    leaders = [
+        {"card_id": "OP16-041", "set": "OP16", "name": "Buggy"},
+        {"card_id": "P-011", "set": "*P", "name": "Uta"},
+        {"card_id": "OP01-001", "set": "OP01", "name": "Zoro"},
+    ]
+    message = matchups.format_omitted_leaders(leaders, limit=2)
+    assert "OP16 Buggy (`OP16-041`), P Uta (`P-011`), 1 more." in message
+
+
 @pytest.mark.parametrize(
     "value, expected", [("52.3456", 52.35), ("", 0.0), (None, 0.0), ("N/A", 0.0)]
 )
