@@ -6,7 +6,7 @@ This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta 
 
 | Command | What it shows |
 | --- | --- |
-| `!matchup <leader>` | The leader's top 10 matchups by games played, with win rates going first and second |
+| `!matchup <leader>` | The leader's top 10 matchups by games played, with win rates going first and second. If other matching leaders are left out, it names them. |
 | `!matchup <leader>, <opponent>` | A specific matchup, including mirrors |
 | `!meta` | A chart of the top 20 leaders, plus the meta health gauge |
 | `!meta <leader>` | A chart of the leader's top 20 matchups |

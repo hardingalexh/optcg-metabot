@@ -83,6 +83,11 @@ async def command_func(ctx):
         elif len(response_embeds) <= 10:
             for embed in response_embeds:
                 await ctx.send(embed=embed)
+            ## searches with an opponent show every match, so nothing is left out
+            if len(leaders) == 1:
+                omitted = mu.find_omitted_leaders(parsed_leaders, matches, prefix)
+                if omitted:
+                    await ctx.send(mu.format_omitted_leaders(omitted))
         else:
             await ctx.send(
                 f"Found {len(response_embeds)} matchups. Please refine your search to get fewer results."
