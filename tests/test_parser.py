@@ -34,7 +34,8 @@ def test_as_color(token, expected):
         ("ST30", "ST30"),
         ("P", "P"),
         ("Pudding", False),
-        ("08", False),
+        ("08", "OP08"),
+        ("1b", False),
     ],
 )
 def test_as_set(token, expected):
@@ -53,17 +54,12 @@ def test_as_set(token, expected):
         ("Blue", ["OP09-042", "OP11-040"]),
         ("OP09 Luffy", []),
         ("nonsense", []),
+        ("OP08-001", ["OP08-001"]),
+        ("op08001", ["OP08-001"]),
+        ("OP08-999", []),
+        ("08", ["OP08-001", "OP08-058"]),
+        ("08 Pudding", ["OP08-058"]),
     ],
 )
 def test_parse_leader(data_dir, query, expected):
     assert card_ids(parser.parse_leader(query)) == expected
-
-
-@pytest.mark.xfail(reason="known bug: a full card id is read as the set OP08001")
-def test_parse_leader_by_card_id(data_dir):
-    assert card_ids(parser.parse_leader("OP08-001")) == ["OP08-001"]
-
-
-@pytest.mark.xfail(reason="known bug: 08 matches anywhere in the card id")
-def test_parse_leader_by_set_shorthand(data_dir):
-    assert card_ids(parser.parse_leader("08")) == ["OP08-001", "OP08-058"]

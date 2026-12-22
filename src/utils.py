@@ -45,7 +45,9 @@ def get_card_numbers(param: str) -> list[str]:
 
     ## needs error handling
     def get_card_base(card):
-        return set_str in card.get("card_id", "")
+        card_set = card.get("card_id", "").split("-")[0]
+        ## match the full set (OP09) or just its type (PRB), so P doesn't match OP09
+        return set_str in (card_set, card_set.rstrip("0123456789"))
 
     base_cards = list(filter(get_card_base, response))
 

@@ -12,6 +12,9 @@ from scrapers import scraper
         ("Luffy", ("Luffy", "all")),
         ("Luffy (1b)", ("Luffy", "1b")),
         ("(OP15) Luffy, Buggy", ("Luffy, Buggy", "OP15")),
+        ("Luffy (op-15)", ("Luffy", "OP15")),
+        ("Luffy (15)", ("Luffy", "OP15")),
+        ("(Eastern)", ("", "eastern")),
         ("", ("", "all")),
     ],
 )
@@ -19,7 +22,6 @@ def test_get_prefix(content, expected):
     assert discord_bot.get_prefix(content) == expected
 
 
-@pytest.mark.xfail(reason="known bug: dataset names are case sensitive on linux")
 def test_get_prefix_matches_dataset_filename(write_csv, data_dir):
     write_csv("out_OP15.csv", [{"leader_id": "A"}])
     _, prefix = discord_bot.get_prefix("Luffy (op15)")

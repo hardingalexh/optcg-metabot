@@ -40,16 +40,15 @@ def test_fetch_matchups_reads_requested_dataset(write_csv):
     assert [m["opponent_id"] for m in result] == ["C"]
 
 
-@pytest.mark.xfail(reason="known bug: returns 9 matchups, the README documents 10")
 def test_fetch_matchups_returns_top_ten(write_csv):
     write_csv("out_all.csv", [make_row("A", f"opp{i}") for i in range(12)])
     assert len(matchups.fetch_matchups([{"card_id": "A"}])) == 10
 
 
-@pytest.mark.xfail(reason="known bug: mirror check compares against a missing key")
-def test_fetch_matchups_skips_mirrors(write_csv):
-    write_csv("out_all.csv", [make_row("A", "A")])
-    assert matchups.fetch_matchups([{"card_id": "A"}], [{"card_id": "A"}]) == []
+def test_fetch_matchups_includes_mirrors(write_csv):
+    write_csv("out_all.csv", [make_row("A", "A"), make_row("A", "B")])
+    result = matchups.fetch_matchups([{"card_id": "A"}], [{"card_id": "A"}])
+    assert [(m["leader_id"], m["opponent_id"]) for m in result] == [("A", "A")]
 
 
 @pytest.mark.parametrize(

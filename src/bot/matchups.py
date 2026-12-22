@@ -21,12 +21,10 @@ def fetch_matchups(
             if any(m.get("leader_id") == leader.get("card_id") for leader in leaders)
         ]
         matchups.sort(key=lambda x: int(x.get("total_games")), reverse=True)
-        matchups = matchups[0:9]
+        matchups = matchups[0:10]
     else:
         for leader in leaders:
             for opponent in opponents:
-                if leader.get("card_id") == opponent.get("leader_id"):
-                    continue
                 matchup = next(
                     (
                         m

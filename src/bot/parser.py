@@ -40,9 +40,21 @@ def as_leader(token: str) -> list[dict]:
     ]
 
 
+def as_card_id(token: str) -> list[dict]:
+    token = token.lower().replace("-", "")
+    return [
+        leader
+        for leader in retrieve_leaders()
+        if token == leader.get("card_id").lower().replace("-", "")
+    ]
+
+
 def as_set(token: str) -> str | bool:
     set_types = ["op", "eb", "prb", "st", "p"]
     token = token.lower().replace("-", "")
+    ## for shorthand, ie changing 02 to OP02
+    if len(token) == 2 and token.isdigit():
+        token = f"op{token}"
     match = False
     for set_type in set_types:
         if token.startswith(set_type):
@@ -66,6 +78,10 @@ def parse_leader(leader):
                 for l in leaders
                 if set(as_color(token)).issubset(set(l.get("color").lower().split("/")))
             ]
+        elif as_card_id(token):
+            ## checked before sets, since OP08-001 also looks like a set
+            card_ids = [l.get("card_id") for l in as_card_id(token)]
+            leaders = [l for l in leaders if l.get("card_id") in card_ids]
         elif as_set(token):
             leaders = [
                 l for l in leaders if as_set(token).lower() == l.get("set").lower()
