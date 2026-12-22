@@ -1,6 +1,6 @@
 # OPTCG-Metabot
 
-This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta and card price data when asked. There is a [guide for Discord users](https://hardingalexh.github.io/optcg-metabot/), which is published from the `docs` directory when changes merge to `main`.
+This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta and card price data when asked. There is a [guide for Discord users](https://discord.crossguild.gg/), which is published from the `docs` directory when changes merge to `main`.
 
 ## Bot Commands
 
