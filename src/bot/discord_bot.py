@@ -30,7 +30,9 @@ def get_prefix(content: str) -> tuple[str, str]:
     prefix = "all"
     match = re.search(r"\((.*?)\)", content)
     if match:
-        prefix = match.group(1)
+        prefix = match.group(1).strip()
+        ## dataset files are uppercase for sets (OP15) and lowercase otherwise (1b)
+        prefix = parser.as_set(prefix) or prefix.lower()
         content = re.sub(r"\(.*?\)", "", content).strip()
     return content, prefix
 
