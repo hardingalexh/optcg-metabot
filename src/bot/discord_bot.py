@@ -9,9 +9,6 @@ from dotenv import load_dotenv
 from bot import marketplace, meta_report, parser
 from bot import matchups as mu
 
-# Load environment variables from .env file
-load_dotenv()
-
 # set up discord bot
 intents = discord.Intents.default()
 intents.message_content = True
@@ -113,10 +110,18 @@ async def meta(ctx):
         await ctx.send("No leaders found, or too many leaders found.")
 
 
-# Load Discord token from environment
-DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
+def main():
+    # Load environment variables from .env file
+    load_dotenv()
 
-if not DISCORD_TOKEN:
-    raise ValueError("DISCORD_TOKEN not found in .env file")
+    # Load Discord token from environment
+    token = os.getenv("DISCORD_TOKEN")
 
-bot.run(DISCORD_TOKEN)
+    if not token:
+        raise ValueError("DISCORD_TOKEN not found in .env file")
+
+    bot.run(token)
+
+
+if __name__ == "__main__":
+    main()

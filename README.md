@@ -16,6 +16,15 @@ This application leverages `uv` for managing environments, dependencies, and run
 1. Create a [Discord App](https://docs.discord.com/developers/quick-start/getting-started) and copy the application token into a new `.env` file based on `.env.example`.
 2. Install dependencies with `uv` by running `uv sync`.
 
+### Tests and linting
+These run on every pull request through GitHub Actions. To run them locally:
+
+1. `uv run pytest`
+2. `uv run ruff check .`
+3. `uv run ruff format .`
+
+Tests never touch the network. Known bugs are marked `xfail`; remove the marker when you fix one.
+
 
 ## Features
 

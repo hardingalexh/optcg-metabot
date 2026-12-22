@@ -9,7 +9,7 @@ from matplotlib.patches import Circle, Wedge
 from PIL import Image, ImageDraw
 
 from bot import parser
-from utils import *
+from utils import format_for_discord, retrieve_leader_image
 
 # Meta health index: probability that HEALTH_GAMES random opponents are all
 # different leaders. Keep this constant fixed so the index stays comparable.
@@ -237,7 +237,7 @@ def build_chart(
         plt.figure: matplotlib figure
     """
     if leader_id or health:
-        fig = plt.figure(figsize=(12, 4), constrained_layout=True)
+        fig = plt.figure(figsize=(12, 4))
         ax_side = fig.add_axes([0.02, 0.05, 0.28, 0.9])
         ax_chart = fig.add_axes([0.38, 0.1, 0.58, 0.8])
         if leader_id:
