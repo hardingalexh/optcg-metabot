@@ -20,14 +20,14 @@ def job():
     stats.scrape()
 
 
-schedule.every().day.at("00:00").do(job)
-job()  # run at startup
+def main():
+    schedule.every().day.at("00:00").do(job)
+    job()  # run at startup
+
+    while True:
+        schedule.run_pending()
+        time.sleep(1)
 
 
 if __name__ == "__main__":
-    job()
-
-
-while True:
-    schedule.run_pending()
-    time.sleep(1)
+    main()

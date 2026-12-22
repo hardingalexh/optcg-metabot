@@ -7,7 +7,12 @@ import requests
 from matplotlib.ticker import FuncFormatter
 from PIL import Image
 
-from utils import *
+from utils import (
+    format_for_discord,
+    get_card_numbers,
+    get_image_url,
+    get_limitless_id,
+)
 
 test_strings = [
     "09 Roger",

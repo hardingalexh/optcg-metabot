@@ -44,7 +44,7 @@ def fetch_matchups(
 def round_float(value: str) -> float:
     try:
         return round(float(value), 2)
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return 0.0
 
 

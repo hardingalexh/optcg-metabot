@@ -9,7 +9,7 @@ from matplotlib.patches import Circle, Wedge
 from PIL import Image, ImageDraw
 
 from bot import parser
-from utils import *
+from utils import format_for_discord, retrieve_leader_image
 
 # Meta health index: probability that HEALTH_GAMES random opponents are all
 # different leaders. Keep this constant fixed so the index stays comparable.
