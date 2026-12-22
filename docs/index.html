@@ -175,14 +175,40 @@
       </tbody>
     </table>
     <h3>Color letters</h3>
-    <ul class="colors">
-      <li class="r"><b>R</b> Red</li>
-      <li class="g"><b>G</b> Green</li>
-      <li class="u"><b>U</b> Blue</li>
-      <li class="p"><b>P</b> Purple</li>
-      <li class="b"><b>B</b> Black</li>
-      <li class="y"><b>Y</b> Yellow</li>
-    </ul>
+    <svg class="pie" viewBox="0 0 340 340" role="img" aria-label="Color pie, clockwise from the top right: R is red, G is green, U is blue, P is purple, B is black, Y is yellow.">
+      <polygon class="frame" points="170.0,8.0 310.3,89.0 310.3,251.0 170.0,332.0 29.7,251.0 29.7,89.0"/>
+      <g fill="#fff">
+        <polygon points="170,170 170.0,18.0 301.6,94.0" fill="#e32c2c"/>
+        <text x="218.5" y="88.0" class="letter">R</text>
+        <text x="218.5" y="107.0">Red</text>
+      </g>
+      <g fill="#141414">
+        <polygon points="170,170 301.6,94.0 301.6,246.0" fill="#4aa28b"/>
+        <text x="267.0" y="172.0" class="letter">G</text>
+        <text x="267.0" y="191.0">Green</text>
+      </g>
+      <g fill="#141414">
+        <polygon points="170,170 301.6,246.0 170.0,322.0" fill="#2283bb"/>
+        <text x="218.5" y="256.0" class="letter">U</text>
+        <text x="218.5" y="275.0">Blue</text>
+      </g>
+      <g fill="#fff">
+        <polygon points="170,170 170.0,322.0 38.4,246.0" fill="#903b8c"/>
+        <text x="121.5" y="256.0" class="letter">P</text>
+        <text x="121.5" y="275.0">Purple</text>
+      </g>
+      <g fill="#fff">
+        <polygon points="170,170 38.4,246.0 38.4,94.0" fill="#676064"/>
+        <text x="73.0" y="172.0" class="letter">B</text>
+        <text x="73.0" y="191.0">Black</text>
+      </g>
+      <g fill="#141414">
+        <polygon points="170,170 38.4,94.0 170.0,18.0" fill="#f8f27b"/>
+        <text x="121.5" y="88.0" class="letter">Y</text>
+        <text x="121.5" y="107.0">Yellow</text>
+      </g>
+      <polygon class="frame" points="170.0,140.0 196.0,155.0 196.0,185.0 170.0,200.0 144.0,185.0 144.0,155.0"/>
+    </svg>
     <h3 class="next" id="ambiguous">When several leaders match</h3>
     <p>A name often fits more than one leader. <code>Buggy</code> matches both OP09 Buggy and OP16 Buggy, and the bot includes both rather than picking one. What you see depends on the command:</p>
     <table>

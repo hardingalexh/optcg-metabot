@@ -97,11 +97,11 @@ thead th { color: var(--muted); font-weight: 500; font-size: .95rem; }
 tbody th { font-weight: 600; width: 11rem; }
 
 .next { margin-top: 2.25rem; }
-.colors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; max-width: 46rem; }
-.colors li { margin: 0; padding: .6rem .75rem; border-radius: 6px; color: #fff; font-weight: 500; }
-.colors b { display: block; font: 700 1.8rem/1 var(--display); }
-.r { background: #b81d27; } .g { background: #1b7548; } .u { background: #1c6aa8; }
-.p { background: #75408f; } .b { background: #22262b; box-shadow: inset 0 0 0 1px #56606b; } .colors .y { background: #f2cf3b; color: #2a2300; }
+.pie { display: block; width: 100%; max-width: 23rem; height: auto; }
+.pie .frame { fill: #141414; stroke: #141414; stroke-width: 12; stroke-linejoin: round; }
+.pie g polygon { stroke: #141414; stroke-width: 6; stroke-linejoin: round; }
+.pie text { font: 600 15px var(--body); text-anchor: middle; }
+.pie .letter { font: 700 38px var(--display); }
 
 .faq { margin: 1.25rem 0 1.75rem; max-width: 65ch; }
 .faq div { margin-bottom: 1.25rem; }
@@ -118,6 +118,5 @@ footer p { margin-bottom: .5rem; max-width: 75ch; }
   main > .hero { grid-template-columns: 1fr; gap: 2.25rem; padding: 2.5rem 0 3rem; }
   .pair { grid-template-columns: 1fr; gap: 1.75rem; }
   .embed { grid-template-columns: 1fr 1fr; }
-  .colors { grid-template-columns: repeat(3, 1fr); }
   tbody th { width: 38%; }
 }
