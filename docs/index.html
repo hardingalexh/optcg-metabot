@@ -69,7 +69,7 @@
         <ol>
           <li>Choose <b>Add to Server</b>.</li>
           <li>Pick the server. You need the <b>Manage Server</b> permission there.</li>
-          <li>Approve the permissions, then try <code>!meta</code> in any channel the bot can see.</li>
+          <li>Approve the permissions, then try <code>/meta</code> or <code>!meta</code> in any channel the bot can see.</li>
         </ol>
         <p class="note">In each channel, the bot needs to view the channel, send messages, embed links and attach files.</p>
       </div>
@@ -87,7 +87,7 @@
 
   <section id="commands">
     <h2>Commands</h2>
-    <p>Type these as normal messages, starting with <code>!</code>. Matchups also work as a slash command, <code>/matchup</code>, which suggests leaders as you type.</p>
+    <p>Type these as normal messages, starting with <code>!</code>. Matchups and meta reports also work as slash commands, <code>/matchup</code> and <code>/meta</code>, which suggest leaders as you type. Card prices only work with <code>!market</code>.</p>
 
     <article>
       <h3>Matchups</h3>
@@ -98,6 +98,10 @@
         <li><code>!matchup OP05 Enel, OP05 Enel</code></li>
       </ul>
       <p>Or type <code>/matchup</code> and fill in the leader. The opponent and dataset are optional. Pick a suggestion to get exactly that leader, or type your own search, like <code>UP Luffy</code>.</p>
+      <figure class="shot">
+        <img class="small" src="suggestions.webp" width="379" height="245" loading="lazy" alt="Typing buggy in the leader option of /matchup. Discord suggests OP16 Buggy (OP16-041) and OP09 Buggy (OP09-042).">
+        <figcaption>Suggestions for <code>buggy</code> in <code>/matchup</code></figcaption>
+      </figure>
       <figure class="shot">
         <div class="chat">
           <p class="said"><b>You</b> !matchup Buggy</p>
@@ -137,6 +141,7 @@
         <li><code>!meta</code></li>
         <li><code>!meta OP09 Buggy</code></li>
       </ul>
+      <p>Or type <code>/meta</code>, where the leader and dataset are both optional.</p>
       <figure class="shot">
         <a href="meta.webp"><img src="meta.webp" width="1600" height="564" loading="lazy" alt="Meta report. A gauge on the left reads 56 percent, Healthy. A chart on the right places leaders by how much they are played and by win rate."></a>
         <figcaption>Reply to <code>!meta</code> on December 22, 2026</figcaption>
@@ -165,7 +170,7 @@
 
   <section id="leaders">
     <h2>Choosing a leader</h2>
-    <p>Use whichever of these is quickest in <code>!matchup</code>, <code>/matchup</code> and <code>!meta</code>. Combine them with spaces to narrow it down, like <code>UP Luffy</code>.</p>
+    <p>Use whichever of these is quickest in the matchup and meta commands. Combine them with spaces to narrow it down, like <code>UP Luffy</code>.</p>
     <table>
       <thead><tr><th scope="col">By</th><th scope="col">For example</th></tr></thead>
       <tbody>
@@ -211,7 +216,7 @@
       <polygon class="frame" points="170.0,140.0 196.0,155.0 196.0,185.0 170.0,200.0 144.0,185.0 144.0,155.0"/>
     </svg>
     <h3 class="next" id="ambiguous">When several leaders match</h3>
-    <p>A name often fits more than one leader. <code>Buggy</code> matches both OP09 Buggy and OP16 Buggy, and the bot includes both rather than picking one. What you see depends on the command:</p>
+    <p>A name often fits more than one leader. <code>Buggy</code> matches both OP09 Buggy and OP16 Buggy, and the bot includes both rather than picking one. What you see depends on the command, and slash commands work the same way:</p>
     <table>
       <thead><tr><th scope="col">Command</th><th scope="col">What happens</th></tr></thead>
       <tbody>
@@ -220,12 +225,12 @@
         <tr><th scope="row"><code>!meta Buggy</code></th><td>You get a separate chart for each Buggy, for up to 10 leaders.</td></tr>
       </tbody>
     </table>
-    <p>To get one leader, add something only that leader has. A set usually works: <code>OP16 Buggy</code>. A color only helps when the colors differ. <code>UP Luffy</code> finds a single Luffy, but <code>Blue Buggy</code> still matches both, because both are blue. A card ID, like <code>OP16-041</code>, always finds exactly one.</p>
+    <p>To get one leader, add something only that leader has. A set usually works: <code>OP16 Buggy</code>. A color only helps when the colors differ. <code>UP Luffy</code> finds a single Luffy, but <code>Blue Buggy</code> still matches both, because both are blue. A card ID, like <code>OP16-041</code>, always finds exactly one. So does picking a suggestion in <code>/matchup</code> or <code>/meta</code>.</p>
   </section>
 
   <section id="datasets">
     <h2>Choosing a dataset</h2>
-    <p><code>!matchup</code> and <code>!meta</code> use current stats. To use another dataset, add it in parentheses, or fill in the dataset option in <code>/matchup</code>. Stats refresh every night.</p>
+    <p><code>!matchup</code> and <code>!meta</code> use current stats. To use another dataset, add it in parentheses, or fill in the dataset option in <code>/matchup</code> or <code>/meta</code>. Stats refresh every night.</p>
     <ul class="examples">
       <li><code>!matchup Buggy (OP15)</code></li>
       <li><code>!meta (1b)</code></li>
@@ -244,11 +249,14 @@
   <section id="help">
     <h2>If something goes wrong</h2>
     <dl class="faq">
-      <div><dt>The bot doesn’t reply</dt><dd>Check the spelling of the command and that it starts with <code>!</code>. In a server, check that the bot can see the channel and send messages, embeds and files there.</dd></div>
+      <div><dt>The bot doesn’t reply to a <code>!</code> command</dt><dd>Check the spelling. In a server, check that the bot can see the channel and send messages, embeds and files there.</dd></div>
+      <div><dt>Slash commands don’t appear</dt><dd>Restart Discord, then type <code>/matchup</code> or <code>/meta</code> and choose the one from Buggy D. Clown.</dd></div>
+      <div><dt>“The application did not respond”</dt><dd>The bot was busy or offline. Wait a moment and try again.</dd></div>
+      <div><dt>“No matchups found”</dt><dd>Check the spelling of each leader. If it’s right, there are no recorded games for that search in the dataset.</dd></div>
       <div><dt>“No cards found”</dt><dd><code>!market</code> needs a set before the name, like <code>!market OP09 Roger</code>.</dd></div>
       <div><dt>“Please refine your search”</dt><dd>Your search matched more than 10 matchups. Add a set or color to each leader.</dd></div>
-      <div><dt>“No leaders found, or too many leaders found”</dt><dd>Check the spelling, or add a set or color. <code>!meta</code> can chart up to 10 leaders at once.</dd></div>
-      <div><dt>“No data found for that dataset”</dt><dd>Stats for that set haven’t been published, or the name in parentheses is wrong.</dd></div>
+      <div><dt>“No leaders found, or too many leaders found”</dt><dd>Check the spelling, or add a set or color. Meta reports can chart up to 10 leaders at once.</dd></div>
+      <div><dt>“No data found for that dataset”</dt><dd>Stats for that set haven’t been published, or the dataset name is wrong.</dd></div>
     </dl>
     <p>Found a bug? <a href="https://github.com/hardingalexh/optcg-metabot/issues">Report it on GitHub</a>.</p>
   </section>
@@ -270,7 +278,7 @@
       <div id="privacy">
         <h3>Privacy policy</h3>
         <ul>
-          <li><b>What is read:</b> Discord sends the bot the messages in channels it can see and in your DMs with it. It only acts on its own commands. While you fill in <code>/matchup</code>, Discord also sends what you’ve typed so far, so the bot can make suggestions. Recent messages are held in memory for a while and are not saved.</li>
+          <li><b>What is read:</b> Discord sends the bot the messages in channels it can see and in your DMs with it. It only acts on its own commands. While you fill in <code>/matchup</code> or <code>/meta</code>, Discord also sends what you’ve typed so far, so the bot can make suggestions. Recent messages are held in memory for a while and are not saved.</li>
           <li><b>What is saved:</b> when you use <code>!matchup</code> or <code>/matchup</code>, a log records your Discord username, the command and the time. It’s used to fix problems and see how the bot is used.</li>
           <li><b>What is shared:</b> <code>!market</code> sends the card name you typed to Limitless TCG to look it up, without your name. Your data is never sold.</li>
           <li><b>How long it’s kept:</b> logs are deleted when the bot is updated, or sooner if you ask.</li>

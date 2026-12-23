@@ -1,9 +1,12 @@
+import asyncio
 import datetime
 import os
 import re
+from itertools import batched
 from pathlib import Path
 
 import discord
+import matplotlib.pyplot as plt
 from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
@@ -28,6 +31,12 @@ TOURNAMENT_MESSAGE = "_No cheating in tournament mode!_ :clown:"
 
 ## discord rejects autocomplete responses with more than this
 MAX_CHOICES = 25
+
+## charts can be over 6 MB each, and discord rejects requests over 25 MB
+CHARTS_PER_MESSAGE = 3
+
+## pyplot isn't thread safe, so only one search can draw at a time
+chart_lock = asyncio.Lock()
 
 
 @bot.event
@@ -228,6 +237,55 @@ async def market(ctx):
         await ctx.send(NO_CARDS)
 
 
+async def build_charts(
+    search: str, prefix: str
+) -> list[tuple[discord.File, discord.Embed]]:
+    """Builds meta charts in a thread, since slash commands fail if the bot is too busy to answer within 3 seconds
+
+    Args:
+        search (str): the leader search, or an empty string for the whole meta
+        prefix (str): the dataset prefix
+
+    Raises:
+        Exception: too many leaders
+
+    Returns:
+        list[tuple[discord.File, discord.Embed]]: a file and embed for each chart
+    """
+    async with chart_lock:
+        return await asyncio.to_thread(meta_report.get_images, search, prefix)
+
+
+@bot.tree.command(name="meta")
+@app_commands.describe(
+    leader="Leave out to see the whole meta, or pick a leader to chart their matchups",
+    dataset="Leave out to use current stats",
+)
+@app_commands.autocomplete(leader=suggest_leaders, dataset=suggest_datasets)
+async def slash_meta(
+    interaction: discord.Interaction,
+    leader: str | None = None,
+    dataset: str = "all",
+) -> None:
+    """Chart the most played leaders, or one leader's most played matchups"""
+    prefix = normalize_dataset(dataset)
+    if not has_dataset(prefix):
+        await interaction.response.send_message(NO_DATASET)
+        return
+    ## shows that the bot is thinking, since several charts can take longer than 3 seconds
+    await interaction.response.defer(thinking=True)
+    try:
+        images = await build_charts(leader or "", prefix)
+    except Exception as e:
+        print(e)
+        images = []
+    if not images:
+        await interaction.followup.send(NO_LEADERS)
+    for batch in batched(images, CHARTS_PER_MESSAGE):
+        files, embeds = zip(*batch)
+        await interaction.followup.send(files=files, embeds=embeds)
+
+
 @bot.command()
 async def meta(ctx):
     content = ctx.message.content.replace(f"!{ctx.invoked_with}", "").strip()
@@ -236,7 +294,7 @@ async def meta(ctx):
         await ctx.send(NO_DATASET)
         return
     try:
-        images = meta_report.get_images(content, prefix)
+        images = await build_charts(content, prefix)
         if not images:
             await ctx.send(NO_LEADERS)
         for file, embed in images:
@@ -256,6 +314,8 @@ def main():
     if not token:
         raise ValueError("DISCORD_TOKEN not found in .env file")
 
+    ## charts are drawn outside the main thread, where windowed backends don't work
+    plt.switch_backend("Agg")
     bot.run(token)
 
 

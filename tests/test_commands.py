@@ -1,5 +1,6 @@
 import asyncio
 import json
+import threading
 from io import BytesIO
 from types import SimpleNamespace
 
@@ -238,6 +239,70 @@ def test_meta_not_found(write_csv):
     write_csv("out_all.csv", [make_matchup("OP09-042", "OP01-001")])
     (reply,) = run("!meta nonsense")
     assert reply.content.startswith("No leaders found")
+
+
+def test_slash_meta(write_csv, leader_images, leaders):
+    rows = [
+        {"leader_id": leader["card_id"], "total_games": 10 + i, "total_w_pct": 50 + i}
+        for i, leader in enumerate(leaders)
+    ]
+    write_csv("meta_OP15.csv", rows)
+    write_csv("out_OP15.csv", [make_matchup("OP09-042", "OP01-001")])
+    (reply,) = run_slash("/meta dataset:op15")
+    assert reply.files["meta.png"].startswith(PNG_HEADER)
+    assert reply.embeds[0].image.url == "attachment://meta.png"
+
+
+def test_slash_meta_splits_charts_between_messages(write_csv, leader_images):
+    ids = ["OP08-001", "OP08-058", "OP11-040", "OP13-001"]
+    write_csv(
+        "out_all.csv",
+        [
+            make_matchup(leader_id, opponent_id, games)
+            for leader_id in ids
+            for opponent_id, games in [("OP01-001", 10), ("OP09-042", 20)]
+        ],
+    )
+    ## O and N are both in all four names
+    replies = run_slash("/meta leader:o n")
+    assert [len(reply.files) for reply in replies] == [3, 1]
+    assert [len(reply.embeds) for reply in replies] == [3, 1]
+
+
+@pytest.mark.parametrize(
+    "options, expected",
+    [
+        ("leader:nonsense", "No leaders found"),
+        ("dataset:op99", "No data found for that dataset."),
+    ],
+)
+def test_slash_meta_not_found(write_csv, options, expected):
+    write_csv("out_all.csv", [make_matchup("OP09-042", "OP01-001")])
+    (reply,) = run_slash(f"/meta {options}")
+    assert reply.content.startswith(expected)
+
+
+def test_slash_meta_too_many_leaders(write_csv, data_dir, leaders):
+    (data_dir / "leaders.json").write_text(json.dumps(leaders * 2))
+    write_csv("out_all.csv", [make_matchup("OP09-042", "OP01-001")])
+    (reply,) = run_slash("/meta leader:o")
+    assert "too many leaders" in reply.content
+
+
+@pytest.mark.parametrize("run_meta", [lambda: run("!meta"), lambda: run_slash("/meta")])
+def test_meta_keeps_bot_responsive(write_csv, monkeypatch, run_meta):
+    def on_main_thread():
+        return threading.current_thread() is threading.main_thread()
+
+    calls = []
+    monkeypatch.setattr(
+        discord_bot.meta_report,
+        "get_images",
+        lambda *args: calls.append(on_main_thread()) or [],
+    )
+    write_csv("out_all.csv", [make_matchup("OP09-042", "OP01-001")])
+    run_meta()
+    assert calls == [False]
 
 
 @pytest.mark.parametrize(

@@ -47,11 +47,14 @@ def test_bot_registers_slash_commands(monkeypatch):
     tree = discord_bot.bot.tree
     monkeypatch.setattr(tree, "sync", sync)
     asyncio.run(discord_bot.bot.setup_hook())
-    (command,) = synced
-    assert command["name"] == "matchup"
-    assert [o["name"] for o in command["options"]] == ["leader", "opponent", "dataset"]
-    assert [o["required"] for o in command["options"]] == [True, False, False]
-    assert all(o["autocomplete"] for o in command["options"])
+    options = {c["name"]: c["options"] for c in synced}
+    assert {
+        name: {o["name"]: o["required"] for o in opts} for name, opts in options.items()
+    } == {
+        "matchup": {"leader": True, "opponent": False, "dataset": False},
+        "meta": {"leader": False, "dataset": False},
+    }
+    assert all(o["autocomplete"] for opts in options.values() for o in opts)
 
 
 def test_bot_starts_when_slash_commands_fail_to_register(monkeypatch, capsys):
