@@ -63,3 +63,18 @@ def test_as_set(token, expected):
 )
 def test_parse_leader(data_dir, query, expected):
     assert card_ids(parser.parse_leader(query)) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("bu", ["OP09-042"]),  # also the color letters for black/blue
+        ("op1", ["OP11-040", "OP13-001", "OP16-080"]),
+        ("OP09-0", ["OP09-042"]),
+        ("luffy op13", ["OP13-001"]),
+        ("UP Luffy", ["OP11-040"]),
+        ("nonsense", []),
+    ],
+)
+def test_suggest_leaders_while_typing(data_dir, text, expected):
+    assert [l["card_id"] for l in parser.suggest_leaders(text)] == expected

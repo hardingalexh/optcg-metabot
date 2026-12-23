@@ -1,5 +1,8 @@
+import asyncio
 import os
+from types import SimpleNamespace
 
+import discord
 import pytest
 
 from bot import discord_bot
@@ -33,6 +36,31 @@ def test_bot_registers_commands():
     assert {"matchup", "matchups", "market", "meta"} <= set(
         discord_bot.bot.all_commands
     )
+
+
+def test_bot_registers_slash_commands(monkeypatch):
+    synced = []
+
+    async def sync():
+        synced.extend(c.to_dict(discord_bot.bot.tree) for c in tree.get_commands())
+
+    tree = discord_bot.bot.tree
+    monkeypatch.setattr(tree, "sync", sync)
+    asyncio.run(discord_bot.bot.setup_hook())
+    (command,) = synced
+    assert command["name"] == "matchup"
+    assert [o["name"] for o in command["options"]] == ["leader", "opponent", "dataset"]
+    assert [o["required"] for o in command["options"]] == [True, False, False]
+    assert all(o["autocomplete"] for o in command["options"])
+
+
+def test_bot_starts_when_slash_commands_fail_to_register(monkeypatch, capsys):
+    async def sync():
+        raise discord.HTTPException(SimpleNamespace(status=500, reason="down"), None)
+
+    monkeypatch.setattr(discord_bot.bot.tree, "sync", sync)
+    asyncio.run(discord_bot.bot.setup_hook())
+    assert "Failed to register" in capsys.readouterr().out
 
 
 def test_bot_requires_token(monkeypatch):
