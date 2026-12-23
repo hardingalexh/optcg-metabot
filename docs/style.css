@@ -88,6 +88,7 @@ article { padding-top: 2.25rem; }
 
 .shot { margin: 0 0 1.5rem; }
 .shot img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.shot .small { width: auto; max-width: 100%; }
 figcaption { color: var(--muted); font-size: .95rem; margin-top: .5rem; }
 .reading { padding-left: 1.2rem; max-width: 65ch; }
 
