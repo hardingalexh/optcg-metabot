@@ -87,7 +87,7 @@
 
   <section id="commands">
     <h2>Commands</h2>
-    <p>Type these as normal messages, starting with <code>!</code>. Matchups also work as a slash command, <code>/matchup</code>, which suggests leaders as you type.</p>
+    <p>Type these as normal messages, starting with <code>!</code>. Matchups and meta reports also work as slash commands, <code>/matchup</code> and <code>/meta</code>, which suggest leaders as you type.</p>
 
     <article>
       <h3>Matchups</h3>
@@ -137,6 +137,7 @@
         <li><code>!meta</code></li>
         <li><code>!meta OP09 Buggy</code></li>
       </ul>
+      <p>Or type <code>/meta</code>, where the leader and dataset are both optional.</p>
       <figure class="shot">
         <a href="meta.webp"><img src="meta.webp" width="1600" height="564" loading="lazy" alt="Meta report. A gauge on the left reads 56 percent, Healthy. A chart on the right places leaders by how much they are played and by win rate."></a>
         <figcaption>Reply to <code>!meta</code> on December 22, 2026</figcaption>
@@ -165,7 +166,7 @@
 
   <section id="leaders">
     <h2>Choosing a leader</h2>
-    <p>Use whichever of these is quickest in <code>!matchup</code>, <code>/matchup</code> and <code>!meta</code>. Combine them with spaces to narrow it down, like <code>UP Luffy</code>.</p>
+    <p>Use whichever of these is quickest in the matchup and meta commands. Combine them with spaces to narrow it down, like <code>UP Luffy</code>.</p>
     <table>
       <thead><tr><th scope="col">By</th><th scope="col">For example</th></tr></thead>
       <tbody>
@@ -225,7 +226,7 @@
 
   <section id="datasets">
     <h2>Choosing a dataset</h2>
-    <p><code>!matchup</code> and <code>!meta</code> use current stats. To use another dataset, add it in parentheses, or fill in the dataset option in <code>/matchup</code>. Stats refresh every night.</p>
+    <p><code>!matchup</code> and <code>!meta</code> use current stats. To use another dataset, add it in parentheses, or fill in the dataset option in <code>/matchup</code> or <code>/meta</code>. Stats refresh every night.</p>
     <ul class="examples">
       <li><code>!matchup Buggy (OP15)</code></li>
       <li><code>!meta (1b)</code></li>
@@ -270,7 +271,7 @@
       <div id="privacy">
         <h3>Privacy policy</h3>
         <ul>
-          <li><b>What is read:</b> Discord sends the bot the messages in channels it can see and in your DMs with it. It only acts on its own commands. While you fill in <code>/matchup</code>, Discord also sends what you’ve typed so far, so the bot can make suggestions. Recent messages are held in memory for a while and are not saved.</li>
+          <li><b>What is read:</b> Discord sends the bot the messages in channels it can see and in your DMs with it. It only acts on its own commands. While you fill in <code>/matchup</code> or <code>/meta</code>, Discord also sends what you’ve typed so far, so the bot can make suggestions. Recent messages are held in memory for a while and are not saved.</li>
           <li><b>What is saved:</b> when you use <code>!matchup</code> or <code>/matchup</code>, a log records your Discord username, the command and the time. It’s used to fix problems and see how the bot is used.</li>
           <li><b>What is shared:</b> <code>!market</code> sends the card name you typed to Limitless TCG to look it up, without your name. Your data is never sold.</li>
           <li><b>How long it’s kept:</b> logs are deleted when the bot is updated, or sooner if you ask.</li>

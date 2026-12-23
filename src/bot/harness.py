@@ -55,17 +55,22 @@ class RecordingInteraction:
     def __init__(self, author: str):
         self.user = SimpleNamespace(id=2, name=author, bot=False)
         self.replies = []
-        self.response = SimpleNamespace(send_message=self.respond)
+        self.responded = False
+        self.response = SimpleNamespace(send_message=self.respond, defer=self.defer)
         self.followup = SimpleNamespace(send=self.follow_up)
 
-    async def respond(self, content=None, **kwargs):
+    async def defer(self, *, thinking=False):
         ## discord only accepts one response, and it has to come before any followups
-        if self.replies:
+        if self.responded:
             raise RuntimeError("already responded, use followup.send")
+        self.responded = True
+
+    async def respond(self, content=None, **kwargs):
+        await self.defer()
         self.replies.append(make_reply(content, **kwargs))
 
     async def follow_up(self, content=None, **kwargs):
-        if not self.replies:
+        if not self.responded:
             raise RuntimeError("no response yet, use response.send_message")
         self.replies.append(make_reply(content, **kwargs))
 
