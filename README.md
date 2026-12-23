@@ -8,6 +8,7 @@ This bot runs for the Cross Guild server, providing One Piece TCG matchup, meta 
 | --- | --- |
 | `!matchup <leader>` | The leader's top 10 matchups by games played, with win rates going first and second. If other matching leaders are left out, it names them. |
 | `!matchup <leader>, <opponent>` | A specific matchup, including mirrors |
+| `/matchup` | The same searches as a slash command, with suggestions for the leader, opponent and dataset |
 | `!meta` | A chart of the top 20 leaders, plus the meta health gauge |
 | `!meta <leader>` | A chart of the leader's top 20 matchups |
 | `!market <set> <card>` | The card's image, latest price and price history |
@@ -39,7 +40,7 @@ The bot uses every leader that matches instead of picking one. For example, `Bug
 To get one leader, add a set (`OP16 Buggy`) or use a card ID (`OP16-041`). A color only helps if the leaders' colors differ: `Blue Buggy` still matches both.
 
 ### Choosing a dataset
-`!matchup` and `!meta` use the `all` dataset unless you add another in parentheses, like `!matchup Buggy (OP15)` or `!meta (1b)`:
+`!matchup` and `!meta` use the `all` dataset unless you add another in parentheses, like `!matchup Buggy (OP15)` or `!meta (1b)`. `/matchup` has a `dataset` option instead.
 
 | Dataset | Data |
 | --- | --- |
@@ -69,7 +70,7 @@ Start with the set, then the card name: `!market OP09 Roger`, `!market 09 Roger`
 The bot posts one image for each treatment of the card (base, alt, SP, etc).
 
 ### Tournament mode
-Set `TOURNAMENT_MODE = True` in `src/bot/discord_bot.py` to turn off `!matchup` during an event. `!meta` and `!market` keep working.
+Set `TOURNAMENT_MODE = True` in `src/bot/discord_bot.py` to turn off `!matchup` and `/matchup` during an event. `!meta` and `!market` keep working.
 
 ## Dev Setup
 This application leverages `uv` for managing environments, dependencies, and run scripts. Install `uv` with the [method of your choosing](https://docs.astral.sh/uv/getting-started/installation/).
@@ -80,7 +81,7 @@ This application leverages `uv` for managing environments, dependencies, and run
     2. `uv run src/scrapers/stats.py`
 3. Try a command without Discord: `uv run src/bot/harness.py "!matchup Buggy"`.
 
-To connect to Discord, create a [Discord App](https://docs.discord.com/developers/quick-start/getting-started) with the message content intent enabled, and copy its token into a new `.env` file based on `.env.example`. Then run `uv run src/bot/discord_bot.py`.
+To connect to Discord, create a [Discord App](https://docs.discord.com/developers/quick-start/getting-started) with the message content intent enabled, and copy its token into a new `.env` file based on `.env.example`. Then run `uv run src/bot/discord_bot.py`. Slash commands are registered with Discord each time the bot starts.
 
 *__Note__: use a separate app for development. If you run the live bot's token locally, both copies will answer your users.*
 
@@ -89,9 +90,10 @@ To connect to Discord, create a [Discord App](https://docs.discord.com/developer
 
 ```bash
 uv run src/bot/harness.py "!market P Roger"
+uv run src/bot/harness.py "/matchup leader:Buggy opponent:Enel"
 ```
 
-Images are saved to `tmp`, or to `--output-dir` if you pass one. It doesn't cover logging in, permissions, or Discord's own limits on messages and uploads.
+Images are saved to `tmp`, or to `--output-dir` if you pass one. It doesn't cover logging in, registering slash commands, autocomplete, permissions, or Discord's own limits on messages and uploads.
 
 ### Tests and linting
 These run on every pull request through GitHub Actions. To run them locally:

@@ -18,7 +18,7 @@ uv run src/scrapers/stats.py                     # scrape matchup and meta stats
 1. Run the tests, `ruff check` and `ruff format --check`. CI runs all three on every PR.
 2. For anything a user would see, run the command through the harness and read the reply. Open the image it saves if you changed a chart.
 
-Don't start `discord_bot.py` to test something. It connects with the token in `.env`, which may be the live bot. The harness can't check login, permissions or Discord's message and upload limits, so say when a change depends on those.
+Don't start `discord_bot.py` to test something. It connects with the token in `.env`, which may be the live bot. The harness can't check login, slash command registration, permissions or Discord's message and upload limits, so say when a change depends on those.
 
 `!matchup` and `!meta` need scraped data. `!market` calls the live card API.
 
@@ -48,7 +48,7 @@ Ruff handles formatting and import order. Beyond that:
 Keep changes to what was asked. If you notice another bug or something worth cleaning up, mention it instead of fixing it.
 
 ## Tests
-- Test behavior through public functions. Test bot commands with `harness.run_command`, as in `tests/test_commands.py`.
+- Test behavior through public functions. Test bot commands with `harness.run_command`, or `harness.run_slash_command` for slash commands, as in `tests/test_commands.py`.
 - `tests/conftest.py` has the shared fixtures. `data_dir` runs a test in a temp folder with a `leaders.json`, and `write_csv` adds datasets to it. Real requests are blocked, so mock them.
 - Build fixture data in code. `.gitignore` excludes `*.csv`, `*.json` and `*.png`, so fixture files would never be committed.
 - A bug fix needs a test that fails without it. To record a bug without fixing it, use `@pytest.mark.xfail(reason="known bug: ...")`. These are strict, so remove the marker when the bug is fixed.

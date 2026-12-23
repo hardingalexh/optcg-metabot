@@ -1,4 +1,5 @@
 import asyncio
+import json
 from io import BytesIO
 from types import SimpleNamespace
 
@@ -14,6 +15,10 @@ PNG_HEADER = b"\x89PNG"
 
 def run(content: str) -> list[harness.Reply]:
     return asyncio.run(harness.run_command(content))
+
+
+def run_slash(content: str) -> list[harness.Reply]:
+    return asyncio.run(harness.run_slash_command(content))
 
 
 def field_values(reply: harness.Reply, name: str) -> list[str]:
@@ -113,6 +118,86 @@ def test_matchup_in_tournament_mode(monkeypatch):
     assert "No cheating" in replies[-1].content
 
 
+def test_slash_matchup(write_csv):
+    write_csv(
+        "out_all.csv",
+        [make_matchup("OP09-042", "OP01-001"), make_matchup("OP09-042", "OP08-001")],
+    )
+    (reply,) = run_slash("/matchup leader:Buggy")
+    assert field_values(reply, "Opponent") == ["OP01-001", "OP08-001"]
+    assert reply.content is None
+
+
+def test_slash_matchup_with_opponent(write_csv):
+    write_csv(
+        "out_all.csv",
+        [make_matchup("OP09-042", "OP01-001"), make_matchup("OP09-042", "OP08-001")],
+    )
+    (reply,) = run_slash("/matchup leader:OP09-042 opponent:OP08 Chopper")
+    assert field_values(reply, "Opponent") == ["OP08-001"]
+
+
+def test_slash_matchup_names_omitted_leaders(write_csv):
+    rows = [make_matchup("OP11-040", "OP01-001", 100 + i) for i in range(10)]
+    write_csv("out_all.csv", [*rows, make_matchup("OP13-001", "OP01-001", 1)])
+    (reply,) = run_slash("/matchup leader:Luffy")
+    assert len(reply.embeds) == 10
+    assert "OP13-001" in reply.content
+
+
+def test_slash_matchup_dataset(write_csv):
+    write_csv("out_OP15.csv", [make_matchup("OP09-042", "OP01-001")])
+    (reply,) = run_slash("/matchup leader:Buggy dataset:op-15")
+    assert field_values(reply, "Leader") == ["OP09-042"]
+
+
+@pytest.mark.parametrize(
+    "options, expected",
+    [
+        ("leader:nonsense", "No matchups found"),
+        ("leader:Buggy opponent:nonsense", "No matchups found"),
+        ("leader:Buggy dataset:op99", "No data found for that dataset."),
+    ],
+)
+def test_slash_matchup_not_found(write_csv, options, expected):
+    write_csv("out_all.csv", [make_matchup("OP09-042", "OP01-001")])
+    (reply,) = run_slash(f"/matchup {options}")
+    assert reply.content == expected
+    assert not reply.embeds
+
+
+def test_slash_matchup_too_many_results(write_csv, leaders):
+    ids = [leader["card_id"] for leader in leaders]
+    write_csv("out_all.csv", [make_matchup(a, b) for a in ids for b in ids])
+    (reply,) = run_slash("/matchup leader:D opponent:D")
+    assert reply.content.startswith("Found 16 matchups")
+
+
+def test_slash_matchup_in_tournament_mode(monkeypatch):
+    monkeypatch.setattr(discord_bot, "TOURNAMENT_MODE", True)
+    replies = run_slash("/matchup leader:Buggy")
+    assert "No cheating" in replies[-1].content
+
+
+def test_leader_suggestions(data_dir):
+    (choice,) = asyncio.run(discord_bot.suggest_leaders(None, "buggy"))
+    assert choice.name == "OP09 Buggy (OP09-042)"
+    assert choice.value == "OP09-042"
+
+
+def test_leader_suggestions_stay_under_discord_limit(data_dir, leaders):
+    (data_dir / "leaders.json").write_text(json.dumps(leaders * 5))
+    choices = asyncio.run(discord_bot.suggest_leaders(None, ""))
+    assert len(choices) == 25
+
+
+def test_dataset_suggestions(write_csv):
+    for name in ("all", "OP14", "OP15"):
+        write_csv(f"out_{name}.csv", [make_matchup("OP09-042", "OP01-001")])
+    choices = asyncio.run(discord_bot.suggest_datasets(None, "op"))
+    assert [c.value for c in choices] == ["OP15", "OP14"]
+
+
 def test_market_only_shows_requested_set(card_api):
     (reply,) = run("!market P roger")
     assert list(reply.files) == ["P-107~0.png"]
@@ -167,6 +252,17 @@ def test_missing_dataset(data_dir, content):
 def test_harness_rejects_unknown_commands(content):
     with pytest.raises(commands.CommandNotFound):
         run(content)
+
+
+def test_harness_rejects_unknown_slash_commands():
+    with pytest.raises(commands.CommandNotFound):
+        run_slash("/nonsense")
+
+
+@pytest.mark.parametrize("options", ["", "Buggy", "leader:Buggy nonsense:1"])
+def test_harness_rejects_invalid_slash_options(options):
+    with pytest.raises(ValueError, match="name:value"):
+        run_slash(f"/matchup {options}")
 
 
 def test_harness_surfaces_command_errors(write_csv, monkeypatch):

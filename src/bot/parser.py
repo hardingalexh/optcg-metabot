@@ -93,6 +93,28 @@ def parse_leader(leader):
     return leaders
 
 
+def suggest_leaders(text: str) -> list[dict]:
+    """Finds leaders for a search that may still be being typed
+
+    Args:
+        text (str): what the user has typed so far
+
+    Returns:
+        list[dict]: leaders containing every word, then any others the search would match
+    """
+    words = text.lower().split()
+    ## parse_leader alone would read the start of a name as something else, like "bu" as black/blue
+    partial = [
+        l
+        for l in retrieve_leaders()
+        if all(
+            word in f"{l.get('set')} {l.get('name')} {l.get('card_id')}".lower()
+            for word in words
+        )
+    ]
+    return partial + [l for l in parse_leader(text) if l not in partial]
+
+
 def test():
     patterns = [
         "PB Luffy",
